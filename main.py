@@ -1,20 +1,14 @@
-"""Deterministic make.fun entry: writes one fixed line to /output/entry.txt.
+"""Entry: a three-word production outage alert with a parenthetical reason."""
 
-No dependencies, network, randomness, or secrets. For local testing only,
-falls back to ./output/entry.txt beside this file when /output is absent.
-"""
+import os
 
-from pathlib import Path
-
-TEXT = 'Database Ghosted Us (it read the migration, saw the weekend coming, and left us on read)'
+ALERT = "Cache Said Nope (it remembers the Friday deploy you swore was tiny)"
 
 
 def main() -> None:
-    output_dir = Path("/output")
-    if not output_dir.is_dir():
-        output_dir = Path(__file__).resolve().parent / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ALERT + "\n")
 
 
 if __name__ == "__main__":
